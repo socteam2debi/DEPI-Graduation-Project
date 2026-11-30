@@ -1,0 +1,103 @@
+LOCAL AI INPUT — UNIFIED THREE-CAPTURE EVIDENCE
+
+{
+  "scope": "Three-capture unified analysis; not the previous 135-packet synthetic PCAP",
+  "source_document": "Combined_Network_Security_Reports.docx",
+  "captures": [
+    {
+      "file": "scanning_enumeration_andFootprinting_capture.pcapng",
+      "packets": 12131,
+      "duration_seconds": 431,
+      "focus": [
+        "Nmap SYN scans",
+        "NSE probes",
+        "SMB share enumeration/read",
+        "protocol review"
+      ]
+    },
+    {
+      "file": "2020-10-12-Lokibot-infection-traffic.pcap",
+      "packets": 1546,
+      "duration_seconds": 704,
+      "focus": [
+        "LokiBot payload download",
+        "HTTP C2 beaconing"
+      ]
+    },
+    {
+      "file": "dnscat2_dns_tunneling_1hr.pcap",
+      "packets": 14806,
+      "duration_seconds": 3599,
+      "focus": [
+        "dnscat2 DNS tunnel",
+        "high-volume encoded labels"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "name": "LokiBot HTTP C2",
+      "host": "10.10.12.101",
+      "destination": "104.223.143.132",
+      "evidence": "14 POSTs, ~60.29s interval, CV ~0.002, Charon Inferno user-agent, fre.php path, Content-Key header",
+      "replay_alerts": 14
+    },
+    {
+      "name": "dnscat2 DNS tunneling",
+      "host": "10.20.57.3",
+      "destination": "cisco-update.com",
+      "evidence": "6893 queries/hour, 34-hex labels, ~116/min, TXT/MX/CNAME, 841KB out and 1.28MB in",
+      "replay_alerts": 6892
+    },
+    {
+      "name": "Nmap scanning and NSE",
+      "host": "192.168.136.142",
+      "destination": "192.168.136.140",
+      "evidence": "three SYN scans and Nmap Scripting Engine HTTP probes",
+      "replay_alerts": {
+        "syn": 3,
+        "nse": 29
+      }
+    },
+    {
+      "name": "SMB read candidate",
+      "host": "192.168.136.140",
+      "destination": "192.168.136.135:445",
+      "evidence": "share listing and ~1.5MB read of enterprise_asset_inventory.xlsx; authorization needs confirmation"
+    }
+  ],
+  "iocs": [
+    "millsmiltinon[.]com",
+    "45.14.112.133",
+    "104.223.143.132",
+    "cisco-update[.]com",
+    "10.10.12.101",
+    "10.20.57.3",
+    "192.168.136.142",
+    "Mozilla/4.08 (Charon; Inferno)",
+    "/ecflix/Panel/five/fre.php",
+    "^[0-9a-f]{34}\\.cisco-update\\.com$"
+  ],
+  "mitre_candidates": [
+    "T1071.001",
+    "T1071.004",
+    "T1048.003",
+    "T1046",
+    "T1135",
+    "T1039",
+    "T1105"
+  ],
+  "rules": [
+    "3000001",
+    "3000002",
+    "3000003",
+    "3000004",
+    "3000005",
+    "3000006"
+  ],
+  "limitations": [
+    "Original three PCAP binaries not attached in current workspace",
+    "Evidence is based on documented measurements/replay results in the combined report",
+    "Human validation required before declaring compromise"
+  ]
+}
